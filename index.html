@@ -11,11 +11,15 @@
     <link rel="icon" href="app-192.png" />
     <link rel="apple-touch-icon" href="app-180.png" />
     <meta name="apple-mobile-web-app-title" content="Vectrya Monitoramento" />
-    <script type="module" crossorigin src="./assets/index-DA3ObIOp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BWM-KXX_.css">
+    <script type="module" crossorigin src="./assets/index-C5FPc1qW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMekWsx3.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // O convite de instalação do navegador pode chegar antes do app: fica guardado até alguém tocar no botão.
+      addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.vectryaConvite = e; dispatchEvent(new Event('vectrya-convite')) })
+    </script>
     <script src="config.js"></script>
   </body>
 </html>
