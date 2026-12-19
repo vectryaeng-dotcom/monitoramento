@@ -2,6 +2,7 @@
 <html lang="pt-BR" style="background:#050f33">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1mc0Zfu43GhPHL5nkaW4F9AP0tz2NtD5au/w3IGSRYs=' 'sha256-2UN8EGZMsHUeHgdLCdTUTcGqbEUQHm0ucV5nFZ8e7kI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <title>Vectrya Monitoramento</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050F33" />
@@ -11,14 +12,23 @@
     <link rel="icon" href="app-192.png" />
     <link rel="apple-touch-icon" href="app-180.png" />
     <meta name="apple-mobile-web-app-title" content="Vectrya Monitoramento" />
-    <script type="module" crossorigin src="./assets/index-CdpwRrC1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CggOXQk3.css">
+    <script type="module" crossorigin src="./assets/index-Bg0Z0LPY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrdqeodO.css">
   </head>
   <body>
     <div id="root"></div>
     <script>
       // O convite de instalação do navegador pode chegar antes do app: fica guardado até alguém tocar no botão.
       addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.vectryaConvite = e; dispatchEvent(new Event('vectrya-convite')) })
+    </script>
+    <script>
+      // Se o app não montar nada, por internet ruim ou celular antigo, a tela não fica em branco. Quando ele monta, este aviso some sozinho.
+      setTimeout(function () {
+        var r = document.getElementById('root')
+        if (r.firstChild) return
+        r.innerHTML = '<div style="position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px;text-align:center;font:17px/1.5 Arial,sans-serif;color:#fff;background:#050f33"><b style="font-size:22px">O app está demorando para abrir</b><span>Verifique a internet e tente de novo. Se continuar, atualize o navegador do celular ou fale com a Vectrya.</span><button style="font:inherit;font-weight:bold;min-height:48px;border:0;border-radius:24px;background:#fff;color:#0c3699">Tentar de novo</button></div>'
+        r.querySelector('button').onclick = function () { location.reload() }
+      }, 15000)
     </script>
     <script src="config.js"></script>
   </body>
