@@ -45,7 +45,8 @@ async function buscarAvisos() {
   // O navegador exige mostrar alguma coisa a cada aviso que chega.
   return [{ id: 'geral', titulo: 'Vectrya Monitoramento', texto: 'Há uma novidade. Toque para abrir o app.', onde: '' }]
 }
-self.addEventListener('push', (e) => e.waitUntil(buscarAvisos().then((l) => Promise.all(l.map((a) =>
+const contar = () => self.clients.matchAll({ type: 'window' }).then((l) => l.forEach((c) => c.postMessage({ chegou: true })))
+self.addEventListener('push', (e) => e.waitUntil(contar().then(buscarAvisos).then((l) => Promise.all(l.map((a) =>
   self.registration.showNotification(a.titulo, { body: a.texto, tag: a.id, icon: 'app-192.png', badge: 'aviso-96.png', lang: 'pt-BR', data: { onde: a.onde } }))))))
 self.addEventListener('notificationclick', (e) => {
   e.notification.close()
