@@ -10,6 +10,7 @@ self.addEventListener('activate', (e) => e.waitUntil(
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.searchParams.has('state')) return // a volta do login não é guardada
+  if (u.pathname.endsWith('.apk')) return // o APK é baixado uma vez e não ocupa espaço guardado
   const guardado = () => caches.match(e.request)
   const buscar = (opcoes) => fetch(e.request, opcoes).then(async (r) => {
     if (r.ok) { const copia = r.clone(); await caches.open(CAIXA).then((c) => c.put(e.request, copia)).catch(() => {}) }
